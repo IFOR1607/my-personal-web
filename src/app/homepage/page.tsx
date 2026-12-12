@@ -155,7 +155,7 @@ export default function Home() {
               </div>
 
               <p className={styles.profileBio}>
-                As a DevOps Junior i think, maybe someday i become a IT Infracstructure.
+                As a DevOps Junior i think, maybe someday i become an IT Infracstructure.
               </p>
 
               <a href="/about" className={styles.widgetLink}>
