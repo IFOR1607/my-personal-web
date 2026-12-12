@@ -113,13 +113,11 @@ export default function Home() {
               </span>
 
               <h1>
-                Hello, <span>World.</span>
+                WEBNYA MASIH, <span>TAHAP PENGEMBANGAN.</span>
               </h1>
 
               <p>
-                A little corner of the internet where I share
-                my thoughts, experiences, ideas, and everything
-                in between.
+                masih dummy semua, nunggu uas selesai dulu.
               </p>
 
               <div className={styles.heroButtons}>
@@ -151,15 +149,13 @@ export default function Home() {
 
                 <div>
                   <span className={styles.widgetLabel}>PERSONAL PROFILE</span>
-                  <h2>Reviando Christian</h2>
+                  <h2>Muhammad Rofi Nurzihad</h2>
                   <p>Student · Indonesia</p>
                 </div>
               </div>
 
               <p className={styles.profileBio}>
-                Curious mind, continuous learner.
-                Exploring new things and documenting
-                every little journey.
+                As a DevOps Junior i think, maybe someday i become a IT Infracstructure.
               </p>
 
               <a href="/about" className={styles.widgetLink}>
