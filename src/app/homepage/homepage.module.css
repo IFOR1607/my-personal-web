@@ -4,7 +4,6 @@
 	--crimson: #a52d43;
 	--espresso: #33272b;
 	--muted: #817579;
-    
 
 	position: relative;
 	isolation: isolate;
@@ -33,7 +32,6 @@
 		),
 		url("/images/background.jpg") center / cover no-repeat,
 		#e9dfd2;
-
 }
 
 .backgroundOverlay::after {
@@ -49,28 +47,24 @@
 }
 
 .glass {
-  background: rgba(255, 250, 243, 0.43);
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(26px) saturate(135%);
-  -webkit-backdrop-filter: blur(26px) saturate(135%);
-
-  box-shadow:
-    0 12px 40px rgba(67, 37, 42, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+	background: rgba(255, 250, 243, 0.43);
+	border: 1px solid rgba(255, 255, 255, 0.62);
+	backdrop-filter: blur(26px) saturate(135%);
+	-webkit-backdrop-filter: blur(26px) saturate(135%);
+	box-shadow:
+		0 12px 40px rgba(67, 37, 42, 0.12),
+		inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
 .glass-light {
-  background: rgba(255, 252, 247, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.6),
-    0 8px 24px rgba(67, 37, 42, 0.06);
+	background: rgba(255, 252, 247, 0.52);
+	border: 1px solid rgba(255, 255, 255, 0.68);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	box-shadow:
+		inset 0 1px 1px rgba(255, 255, 255, 0.6),
+		0 8px 24px rgba(67, 37, 42, 0.06);
 }
-
-
 
 .alyaDecoration {
 	position: fixed;
@@ -399,17 +393,6 @@
 .miniWidget .widgetLabel {
 	color: var(--crimson);
 }
-.miniWidget {
-	padding: 17px;
-	border: 1px solid rgba(255, 255, 255, 0.17);
-	border-radius: 15px;
-	background: rgba(255, 252, 247, 0.06);
-	box-shadow:
-		0 6px 20px rgba(64, 35, 40, 0.04),
-		inset 0 1px 1px rgba(255, 255, 255, 0.18);
-	-webkit-backdrop-filter: blur(14px) saturate(120%);
-	backdrop-filter: blur(14px) saturate(120%);
-}
 
 .profileBio {
 	margin: 20px 0;
@@ -440,6 +423,9 @@
 	border: 1px solid rgba(255, 255, 255, 0.34);
 	border-radius: 15px;
 	background: rgba(255, 252, 247, 0.18);
+	box-shadow:
+		0 6px 20px rgba(64, 35, 40, 0.04),
+		inset 0 1px 1px rgba(255, 255, 255, 0.18);
 	-webkit-backdrop-filter: blur(16px) saturate(120%);
 	backdrop-filter: blur(16px) saturate(120%);
 }
@@ -499,6 +485,11 @@
 	gap: 15px;
 }
 
+.projectGrid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
 .articleCard {
 	overflow: hidden;
 	border-radius: 14px;
@@ -506,36 +497,61 @@
 	transition: 250ms ease;
 }
 
+.projectCard {
+	display: flex;
+	flex-direction: column;
+}
+
 .articleCard:hover {
 	transform: translateY(-5px);
 	background: rgba(255, 255, 255, 0.18);
 }
 
-.articleVisual {
-	display: flex;
-	height: 125px;
-	align-items: center;
-	justify-content: space-between;
-	padding: 17px;
-	color: #8f4350;
+.previewWrapper {
+	position: relative;
+	width: 100%;
+	height: 210px;
+	overflow: hidden;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 	background: linear-gradient(135deg, #f0e2d5, #d8b5b4);
 }
 
-.visualTwo {
-	background: linear-gradient(135deg, #f5e9dd, #d8c4b2);
+.liveIframe {
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	left: 0;
+	width: 1280px;
+	height: 720px;
+	border: 0;
+	pointer-events: none;
+	transform: scale(0.415);
+	transform-origin: top left;
+	transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.visualThree {
-	background: linear-gradient(135deg, #eadce0, #b77c88);
+.projectCard:hover .liveIframe {
+	transform: scale(0.43);
 }
 
-.articleVisual > span,
-.visualSymbol {
-	font-size: 35px;
+.screenshotFallback {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 20px;
+	color: #8f4350;
+}
+
+.screenshotFallback > span,
+.screenshotFallback .visualSymbol {
+	font-size: 38px;
 	opacity: 0.65;
 }
 
-.articleVisual > span {
+.screenshotFallback > span {
 	font-weight: 800;
 }
 
@@ -570,6 +586,24 @@
 	color: #75666a;
 	font-size: 10px;
 	line-height: 1.8;
+}
+
+.techStack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 14px;
+}
+
+.techBadge {
+	padding: 4px 9px;
+	color: var(--crimson);
+	border: 1px solid rgba(165, 45, 67, 0.18);
+	border-radius: 6px;
+	background: rgba(165, 45, 67, 0.07);
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
 }
 
 .readMore {
@@ -640,6 +674,24 @@
 	}
 }
 
+@media (max-width: 750px) {
+	.projectGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.previewWrapper {
+		height: 185px;
+	}
+
+	.liveIframe {
+		transform: scale(0.32);
+	}
+
+	.projectCard:hover .liveIframe {
+		transform: scale(0.33);
+	}
+}
+
 @media (max-width: 600px) {
 	.page {
 		padding: 14px 14px 100px;
@@ -688,10 +740,6 @@
 
 	.articleGrid {
 		grid-template-columns: 1fr;
-	}
-
-	.articleVisual {
-		height: 150px;
 	}
 
 	.footer {
