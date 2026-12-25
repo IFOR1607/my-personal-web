@@ -20,6 +20,14 @@ const projects = [
     description: "A centralized digital space built for family coordination and shared utilities.",
     url: "https://my-personal-web-umber-phi.vercel.app/ecosmartbin",
     tech: ["React", "Next.js", "Supabase"],
+  },
+  {
+    category: "WEB APPLICATION",
+    date: "2026",
+    title: "VoltStore",
+    description: "A centralized digital space built for family coordination and shared utilities.",
+    url: "https://inventories-nine.vercel.app/",
+    tech: ["React", "Next.js", "Supabase","midtrans"],
   }
 
 ];
